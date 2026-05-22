@@ -1,105 +1,427 @@
-import { Search } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  Card,
-  CardContent,
-} from "@/components/ui/card";
+"use client";
+
+import { useState } from "react";
 
 export default function Home() {
+
+  const [search, setSearch] = useState("");
+  const [cartCount, setCartCount] = useState(0);
+
   return (
-    <main className="min-h-screen bg-black-50">
-      
-      {/* Header */}
-      <header className="border-b bg-red">
-        <div className="mx-auto flex max-w-6xl items-center justify-between p-4">
-          <h1 className="text-2xl font-bold">
-            Shop Compare
-          </h1>
+    <main
+      style={{
+        padding: "40px",
+        fontFamily: "Arial",
+        backgroundColor: "#000000",
+        minHeight: "100vh",
+        color: "white",
+      }}
+    >
 
-          <Button>
-            Login
-          </Button>
-        </div>
-      </header>
+      {/* Heading */}
+      <h1
+        style={{
+          fontSize: "48px",
+          fontWeight: "bold",
+          color: "white",
+        }}
+      >
+        Shop Compare
+      </h1>
 
-      {/* Hero Section */}
-      <section className="mx-auto max-w-4xl px-4 py-16 text-center">
+      {/* Description */}
+      <p
+        style={{
+          marginTop: "20px",
+          fontSize: "20px",
+          color: "#cccccc",
+        }}
+      >
+        Compare grocery prices across Blinkit,
+        Zepto and BigBasket
+      </p>
 
-        <h2 className="text-5xl font-bold leading-tight">
-          Compare Grocery Prices
-          Across Multiple Apps
-        </h2>
+      {/* Cart Count */}
+      <h2
+        style={{
+          marginTop: "20px",
+          color: "#00ff99",
+        }}
+      >
+        Cart Items: {cartCount}
+      </h2>
 
-        <p className="mt-6 text-lg text-gray-600">
-          Save money by comparing Blinkit,
-          Zepto, BigBasket and more in one place.
-        </p>
+      {/* Search Box */}
+      <input
+        type="text"
+        placeholder="Search tomato or milk..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        style={{
+          marginTop: "30px",
+          padding: "15px",
+          width: "400px",
+          fontSize: "18px",
+          borderRadius: "10px",
+          border: "1px solid #444",
+          color: "white",
+          backgroundColor: "#111",
+        }}
+      />
 
-        {/* Search Bar */}
-        <div className="mt-10 flex items-center gap-2 rounded-2xl bg-white p-3 shadow-lg">
+      {/* TOMATO CARD */}
+      {search.toLowerCase() === "tomato" && (
 
-          <Search className="text-gray-500" />
+        <div
+          style={{
+            marginTop: "50px",
+            backgroundColor: "#111",
+            padding: "30px",
+            borderRadius: "20px",
+            maxWidth: "700px",
+            border: "1px solid #333",
+          }}
+        >
 
-          <Input
-            placeholder="Search tomato, milk, atta..."
-            className="border-0 shadow-none focus-visible:ring-0"
-          />
+          <h2
+            style={{
+              fontSize: "32px",
+              fontWeight: "bold",
+              color: "white",
+            }}
+          >
+            Tomato 1 KG
+          </h2>
 
-          <Button>
-            Compare
-          </Button>
+          <p
+            style={{
+              marginTop: "10px",
+              color: "#999",
+            }}
+          >
+            Compare prices instantly
+          </p>
 
-        </div>
-      </section>
+          {/* Platform Cards */}
+          <div
+            style={{
+              display: "flex",
+              gap: "20px",
+              marginTop: "30px",
+            }}
+          >
 
-      {/* Popular Searches */}
-      <section className="mx-auto max-w-6xl px-4 pb-16">
+            {/* Blinkit */}
+            <div
+              style={{
+                border: "1px solid #333",
+                padding: "20px",
+                borderRadius: "15px",
+                width: "180px",
+                backgroundColor: "#1a1a1a",
+              }}
+            >
+              <h3>Blinkit</h3>
 
-        <h3 className="mb-6 text-2xl font-semibold">
-          Popular Searches
-        </h3>
-
-        <div className="grid gap-6 md:grid-cols-3">
-
-          <Card className="rounded-2xl">
-            <CardContent className="p-6">
-              <h4 className="text-xl font-semibold">
-                Tomato 1 KG
-              </h4>
-
-              <p className="mt-2 text-gray-600">
-                Compare tomato prices instantly.
+              <p
+                style={{
+                  fontSize: "30px",
+                  fontWeight: "bold",
+                }}
+              >
+                ₹48
               </p>
-            </CardContent>
-          </Card>
 
-          <Card className="rounded-2xl">
-            <CardContent className="p-6">
-              <h4 className="text-xl font-semibold">
-                Milk 1L
-              </h4>
+              <p>10 mins</p>
 
-              <p className="mt-2 text-gray-600">
-                Find cheapest milk nearby.
+              <button
+                onClick={() => setCartCount(cartCount + 1)}
+                style={{
+                  marginTop: "15px",
+                  padding: "10px 20px",
+                  borderRadius: "10px",
+                  border: "none",
+                  backgroundColor: "#222",
+                  color: "white",
+                  cursor: "pointer",
+                }}
+              >
+                Add to Cart
+              </button>
+
+            </div>
+
+            {/* Zepto */}
+            <div
+              style={{
+                border: "2px solid green",
+                backgroundColor: "#0f1f0f",
+                padding: "20px",
+                borderRadius: "15px",
+                width: "180px",
+              }}
+            >
+              <h3>Zepto</h3>
+
+              <p
+                style={{
+                  fontSize: "30px",
+                  fontWeight: "bold",
+                }}
+              >
+                ₹42
               </p>
-            </CardContent>
-          </Card>
 
-          <Card className="rounded-2xl">
-            <CardContent className="p-6">
-              <h4 className="text-xl font-semibold">
-                Onion 1 KG
-              </h4>
+              <p>12 mins</p>
 
-              <p className="mt-2 text-gray-600">
-                Compare onion prices quickly.
+              <p
+                style={{
+                  color: "#00ff99",
+                  fontWeight: "bold",
+                  marginTop: "10px",
+                }}
+              >
+                Cheapest
               </p>
-            </CardContent>
-          </Card>
+
+              <button
+                onClick={() => setCartCount(cartCount + 1)}
+                style={{
+                  marginTop: "15px",
+                  padding: "10px 20px",
+                  borderRadius: "10px",
+                  border: "none",
+                  backgroundColor: "green",
+                  color: "white",
+                  cursor: "pointer",
+                }}
+              >
+                Add to Cart
+              </button>
+
+            </div>
+
+            {/* BigBasket */}
+            <div
+              style={{
+                border: "1px solid #333",
+                padding: "20px",
+                borderRadius: "15px",
+                width: "180px",
+                backgroundColor: "#1a1a1a",
+              }}
+            >
+              <h3>BigBasket</h3>
+
+              <p
+                style={{
+                  fontSize: "30px",
+                  fontWeight: "bold",
+                }}
+              >
+                ₹45
+              </p>
+
+              <p>25 mins</p>
+
+              <button
+                onClick={() => setCartCount(cartCount + 1)}
+                style={{
+                  marginTop: "15px",
+                  padding: "10px 20px",
+                  borderRadius: "10px",
+                  border: "none",
+                  backgroundColor: "#222",
+                  color: "white",
+                  cursor: "pointer",
+                }}
+              >
+                Add to Cart
+              </button>
+
+            </div>
+
+          </div>
 
         </div>
-      </section>
+      )}
+
+      {/* MILK CARD */}
+      {search.toLowerCase() === "milk" && (
+
+        <div
+          style={{
+            marginTop: "50px",
+            backgroundColor: "#111",
+            padding: "30px",
+            borderRadius: "20px",
+            maxWidth: "700px",
+            border: "1px solid #333",
+          }}
+        >
+
+          <h2
+            style={{
+              fontSize: "32px",
+              fontWeight: "bold",
+              color: "white",
+            }}
+          >
+            Milk 1L
+          </h2>
+
+          <p
+            style={{
+              marginTop: "10px",
+              color: "#999",
+            }}
+          >
+            Compare prices instantly
+          </p>
+
+          {/* Platform Cards */}
+          <div
+            style={{
+              display: "flex",
+              gap: "20px",
+              marginTop: "30px",
+            }}
+          >
+
+            {/* Blinkit */}
+            <div
+              style={{
+                border: "1px solid #333",
+                padding: "20px",
+                borderRadius: "15px",
+                width: "180px",
+                backgroundColor: "#1a1a1a",
+              }}
+            >
+              <h3>Blinkit</h3>
+
+              <p
+                style={{
+                  fontSize: "30px",
+                  fontWeight: "bold",
+                }}
+              >
+                ₹62
+              </p>
+
+              <p>10 mins</p>
+
+              <button
+                onClick={() => setCartCount(cartCount + 1)}
+                style={{
+                  marginTop: "15px",
+                  padding: "10px 20px",
+                  borderRadius: "10px",
+                  border: "none",
+                  backgroundColor: "#222",
+                  color: "white",
+                  cursor: "pointer",
+                }}
+              >
+                Add to Cart
+              </button>
+
+            </div>
+
+            {/* BigBasket */}
+            <div
+              style={{
+                border: "2px solid green",
+                backgroundColor: "#0f1f0f",
+                padding: "20px",
+                borderRadius: "15px",
+                width: "180px",
+              }}
+            >
+              <h3>BigBasket</h3>
+
+              <p
+                style={{
+                  fontSize: "30px",
+                  fontWeight: "bold",
+                }}
+              >
+                ₹58
+              </p>
+
+              <p>25 mins</p>
+
+              <p
+                style={{
+                  color: "#00ff99",
+                  fontWeight: "bold",
+                  marginTop: "10px",
+                }}
+              >
+                Cheapest
+              </p>
+
+              <button
+                onClick={() => setCartCount(cartCount + 1)}
+                style={{
+                  marginTop: "15px",
+                  padding: "10px 20px",
+                  borderRadius: "10px",
+                  border: "none",
+                  backgroundColor: "green",
+                  color: "white",
+                  cursor: "pointer",
+                }}
+              >
+                Add to Cart
+              </button>
+
+            </div>
+
+            {/* Zepto */}
+            <div
+              style={{
+                border: "1px solid #333",
+                padding: "20px",
+                borderRadius: "15px",
+                width: "180px",
+                backgroundColor: "#1a1a1a",
+              }}
+            >
+              <h3>Zepto</h3>
+
+              <p
+                style={{
+                  fontSize: "30px",
+                  fontWeight: "bold",
+                }}
+              >
+                ₹60
+              </p>
+
+              <p>15 mins</p>
+
+              <button
+                onClick={() => setCartCount(cartCount + 1)}
+                style={{
+                  marginTop: "15px",
+                  padding: "10px 20px",
+                  borderRadius: "10px",
+                  border: "none",
+                  backgroundColor: "#222",
+                  color: "white",
+                  cursor: "pointer",
+                }}
+              >
+                Add to Cart
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+      )}
 
     </main>
   );
